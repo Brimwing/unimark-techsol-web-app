@@ -582,6 +582,14 @@ body>.contact-floats .contact-option>a.whatsapp-float{
 }
 @media(prefers-reduced-motion:reduce){.contact-floats .contact-tip{transition:none!important}}
 
+
+/* Cookie consent must fully cover and suppress the floating contact dock. */
+body.cookie-consent-open>.contact-floats,
+body.cookie-consent-open .contact-floats{
+ visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+.cookie-backdrop{z-index:2000!important}
+.cookie-backdrop.show{display:flex!important}
 </style>
 </head>
 <body>
@@ -712,8 +720,12 @@ const cookieChoiceKey='unimark_cookie_choice_v1';
 const closeCookieNotice=choice=>{
  try{localStorage.setItem(cookieChoiceKey,choice);}catch(e){}
  cookieLayer.classList.remove('show');
+ document.body.classList.remove('cookie-consent-open');
 };
-const openCookieNotice=()=>cookieLayer.classList.add('show');
+const openCookieNotice=()=>{
+ document.body.classList.add('cookie-consent-open');
+ cookieLayer.classList.add('show');
+};
 if(cookieLayer){
  let savedChoice=null;
  try{savedChoice=localStorage.getItem(cookieChoiceKey);}catch(e){}
@@ -915,13 +927,18 @@ document.querySelectorAll('.service-card').forEach(card=>{
   else if(canShow())schedule(2200);
  });
  if(cookieLayer){
-  const observer=new MutationObserver(()=>{
-   if(cookieIsOpen()){
+  const syncCookieState=()=>{
+   const open=cookieIsOpen();
+   document.body.classList.toggle('cookie-consent-open',open);
+   if(open){
     pausedByCookie=true;clearTimeout(timer);hideAll();
    }else{
-    pausedByCookie=false;schedule(3000);
+    pausedByCookie=false;
+    if(canShow())schedule(3000);
    }
-  });
+  };
+  syncCookieState();
+  const observer=new MutationObserver(syncCookieState);
   observer.observe(cookieLayer,{attributes:true,attributeFilter:['class']});
  }
  schedule(4500);
