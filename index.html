@@ -701,6 +701,91 @@ body > .contact-floats.contact-dock-paused{visibility:hidden!important;pointer-e
  body > .contact-floats .contact-option .contact-tip{transition:none!important}
 }
 
+
+/* FINAL OVERRIDES: fixed contact icons and independently animated industry rows. */
+html,body{overflow-x:hidden}
+body>.contact-floats{
+ position:fixed!important;right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;
+ top:auto!important;left:auto!important;z-index:1500!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+ justify-content:flex-end!important;gap:10px!important;width:50px!important;max-width:50px!important;
+ margin:0!important;padding:0!important;transform:none!important;translate:none!important;
+ contain:none!important;will-change:auto!important;
+}
+body>.contact-floats .contact-option{
+ position:relative!important;display:block!important;width:50px!important;height:50px!important;
+ flex:0 0 50px!important;margin:0!important;padding:0!important;transform:none!important;
+}
+body>.contact-floats .contact-option>a.call-float,
+body>.contact-floats .contact-option>a.whatsapp-float{
+ position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
+ width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important;
+ margin:0!important;padding:0!important;border-radius:50%!important;transform:none!important;
+}
+body>.contact-floats .contact-option .contact-tip{
+ position:absolute!important;right:calc(100% + 12px)!important;top:50%!important;
+ width:max-content!important;max-width:min(225px,calc(100vw - 92px))!important;
+ height:auto!important;min-height:0!important;min-width:0!important;
+ margin:0!important;padding:11px 13px!important;display:block!important;
+ border:1px solid #e2edf4!important;border-radius:12px 12px 3px 12px!important;
+ background:#fff!important;color:#30445b!important;
+ font:600 11px/1.5 'Plus Jakarta Sans',sans-serif!important;text-align:left!important;
+ white-space:normal!important;box-shadow:0 8px 25px rgba(10,31,54,.14)!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ transform:translateY(-50%) translateX(8px)!important;
+ transition:opacity .25s ease,transform .25s ease,visibility .25s ease!important;
+}
+body>.contact-floats .contact-option .contact-tip.is-visible{
+ opacity:1!important;visibility:visible!important;transform:translateY(-50%) translateX(0)!important;
+}
+body>.contact-floats .contact-pending{
+ position:absolute!important;right:1px!important;top:1px!important;z-index:3!important;
+ width:11px!important;height:11px!important;border:2px solid #fff!important;border-radius:50%!important;
+ background:#ffbd3e!important;opacity:0!important;visibility:hidden!important;
+}
+body>.contact-floats .contact-option>a.has-pending .contact-pending{
+ opacity:1!important;visibility:visible!important;
+}
+body>.contact-floats.contact-dock-paused,
+body.cookie-consent-open>.contact-floats{visibility:hidden!important;pointer-events:none!important}
+.sector-marquee .marquee-window{display:block!important;width:100%!important;overflow:hidden!important;position:relative!important}
+.sector-marquee .marquee-track{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:flex-start!important;width:max-content!important;min-width:max-content!important;
+ gap:13px!important;animation:unimark-row-one 38s linear infinite!important;
+ -webkit-animation:unimark-row-one 38s linear infinite!important;
+ transform:translate3d(0,0,0);
+}
+.sector-marquee .marquee-track.marquee-right{
+ animation-name:unimark-row-two!important;
+ -webkit-animation-name:unimark-row-two!important;
+ animation-duration:43s!important;-webkit-animation-duration:43s!important;
+}
+.sector-marquee .sector-pill{
+ display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+ align-items:center!important;justify-content:flex-start!important;
+ gap:10px!important;min-width:178px!important;min-height:56px!important;
+ padding:12px 16px!important;white-space:nowrap!important;line-height:1.25!important;
+}
+.sector-marquee .sector-pill i{
+ display:inline-flex!important;flex:0 0 22px!important;width:22px!important;min-width:22px!important;
+ height:20px!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:0!important;line-height:1!important;text-align:center!important;
+}
+@keyframes unimark-row-one{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes unimark-row-two{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@media(max-width:700px){
+ body>.contact-floats{right:11px!important;bottom:calc(13px + env(safe-area-inset-bottom,0px))!important;gap:9px!important}
+ body>.contact-floats .contact-option{width:46px!important;height:46px!important;flex-basis:46px!important}
+ body>.contact-floats .contact-option>a.call-float,
+ body>.contact-floats .contact-option>a.whatsapp-float{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}
+ body>.contact-floats .contact-option .contact-tip{max-width:min(205px,calc(100vw - 82px))!important;font-size:10px!important;padding:9px 11px!important}
+ .sector-marquee .marquee-track{gap:10px!important;animation-duration:34s!important;-webkit-animation-duration:34s!important}
+ .sector-marquee .marquee-track.marquee-right{animation-duration:39s!important;-webkit-animation-duration:39s!important}
+ .sector-marquee .sector-pill{min-width:166px!important;min-height:52px!important;padding:11px 14px!important;gap:9px!important}
+ .sector-marquee .sector-pill i{flex-basis:20px!important;width:20px!important;min-width:20px!important;font-size:16px!important}
+}
+
 </style>
 </head>
 <body>
@@ -867,90 +952,80 @@ document.querySelectorAll('.service-card').forEach(card=>{
  });
 });
 
-/* Contact prompts: one readable message at a time, then a quiet pending cue.
-   Any scroll closes the bubble immediately. The call/WhatsApp dock stays viewport-fixed. */
+/* Stable contact dock: one prompt at a time, fixed icon anchors, pause while scrolling. */
 (()=>{
- const dock=document.querySelector('body > .contact-floats') || document.querySelector('.contact-floats');
+ const dock=document.querySelector('.contact-floats');
  const callTip=document.getElementById('callTip');
  const waTip=document.getElementById('whatsappTip');
  const callButton=document.querySelector('.call-float');
- const waButton=document.querySelector('.contact-option .whatsapp-float');
+ const waButton=document.querySelector('.whatsapp-float');
  const cookieLayer=document.getElementById('cookieBackdrop');
  if(!dock||!callTip||!waTip||!callButton||!waButton)return;
-
- // Keep the fixed dock outside any section/transforming wrapper.
  if(dock.parentElement!==document.body)document.body.appendChild(dock);
 
  const items=[
   {tip:callTip,button:callButton,messages:[
-   'Want to reach the decision-makers who matter? Let’s define the right companies and roles for your market.',
-   'Build a stronger sales pipeline with prospects that match your ideal customer profile. Let’s talk.',
-   'Not sure where to start? Share your target market and we’ll help shape a practical research plan.'
+   'Want to reach the decision-makers who matter? Let’s identify the right companies and roles for your market.',
+   'Build a more focused sales pipeline with prospects that fit your ideal customer profile.',
+   'Not sure where to begin? Tell us your target market and we’ll help define a practical first step.'
   ]},
   {tip:waTip,button:waButton,messages:[
-   'Looking for qualified B2B leads, not just a long list? Tell us your target industry and ideal customer.',
-   'Before you scale outreach, start with a focused sample. Message us to discuss the right prospect criteria.',
-   'Share the companies and decision-makers you want to reach. We’ll help you plan the next step.'
+   'Looking for relevant B2B prospects, not just a bigger list? Tell us who you want to reach.',
+   'Start with a focused sample before scaling outreach. Message us to discuss your ideal prospects.',
+   'Share your target industry and customer profile. We’ll help you plan a clear next step.'
   ]}
  ];
- let active=0,cycleTimer=0,hideTimer=0,scrollTimer=0,scrolling=false,last=[-1,-1];
+ let active=0,cycle=null,hideTimer=null,idleTimer=null,scrolling=false,last=[-1,-1];
+ const clearTimers=()=>{clearTimeout(cycle);clearTimeout(hideTimer);};
  const hide=()=>{
-  items.forEach(x=>{x.tip.classList.remove('is-visible');x.button.classList.remove('has-pending');});
-  clearTimeout(hideTimer);
+  items.forEach(({tip,button})=>{tip.classList.remove('is-visible');button.classList.remove('has-pending');});
  };
  const cookieOpen=()=>!!(cookieLayer&&cookieLayer.classList.contains('show'));
- const mayShow=()=>!document.hidden&&!scrolling&&!cookieOpen();
- const chooseMessage=i=>{
+ const canRun=()=>!document.hidden&&!scrolling&&!cookieOpen();
+ const nextMessage=i=>{
   const list=items[i].messages;
   let n=Math.floor(Math.random()*list.length);
   if(list.length>1&&n===last[i])n=(n+1)%list.length;
   last[i]=n;return list[n];
  };
- const schedule=ms=>{
-  clearTimeout(cycleTimer);
-  if(mayShow())cycleTimer=setTimeout(showMessage,ms);
- };
- function showMessage(){
-  if(!mayShow())return;
+ function showCurrent(){
+  if(!canRun())return;
   hide();
-  const current=items[active],next=items[1-active];
-  current.tip.textContent=chooseMessage(active);
+  const current=items[active],other=items[1-active];
+  current.tip.textContent=nextMessage(active);
   current.tip.classList.add('is-visible');
-  next.button.classList.add('has-pending');
+  other.button.classList.add('has-pending');
   hideTimer=setTimeout(()=>{
    current.tip.classList.remove('is-visible');
+   current.button.classList.remove('has-pending');
    active=1-active;
-   // Keep the next channel's small unread dot visible during the pause.
    items[active].button.classList.add('has-pending');
-   cycleTimer=setTimeout(()=>{
-    if(!mayShow())return;
+   cycle=setTimeout(()=>{
     items[active].button.classList.remove('has-pending');
-    showMessage();
+    showCurrent();
    },2600);
-  },4000);
+  },4200);
  }
- const onScroll=()=>{
-  scrolling=true;clearTimeout(cycleTimer);hide();
-  clearTimeout(scrollTimer);
-  scrollTimer=setTimeout(()=>{scrolling=false;schedule(3500);},1100);
- };
+ function schedule(delay){clearTimers();if(canRun())cycle=setTimeout(showCurrent,delay);}
+ function onScroll(){
+  scrolling=true;clearTimers();hide();
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{scrolling=false;schedule(5500);},1300);
+ }
  window.addEventListener('scroll',onScroll,{passive:true});
- document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){clearTimeout(cycleTimer);hide();}
-  else if(mayShow())schedule(2500);
- });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimers();hide();}else schedule(3000);});
  if(cookieLayer){
   const sync=()=>{
    const open=cookieOpen();
    dock.classList.toggle('contact-dock-paused',open);
-   if(open){clearTimeout(cycleTimer);hide();}
-   else if(mayShow())schedule(3000);
+   if(open){clearTimers();hide();}
+   else schedule(3500);
   };
-  sync();
   new MutationObserver(sync).observe(cookieLayer,{attributes:true,attributeFilter:['class']});
+  sync();
  }
- schedule(6500);
-})();
+ schedule(7500);
+})();;
 const networkCanvas=document.getElementById('heroNetwork');
 if(networkCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  const ctx=networkCanvas.getContext('2d');let points=[],w=0,hc=0,raf=0;
