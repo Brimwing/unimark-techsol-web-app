@@ -542,6 +542,46 @@ body>.contact-floats .contact-option>a.whatsapp-float{
  }
 }
 
+
+/* Contact dock stability and clean message sequencing on mobile browsers. */
+.contact-floats{
+ position:fixed!important;right:18px!important;
+ bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+ z-index:45!important;display:flex!important;flex-direction:column!important;
+ align-items:flex-end!important;gap:10px!important;
+ width:max-content;max-width:calc(100vw - 24px);
+ transform:none!important;will-change:auto;
+}
+.contact-option{display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px!important}
+.contact-floats .contact-tip{flex:0 1 auto;max-width:min(225px,calc(100vw - 92px));}
+.contact-floats .contact-tip:not(.is-visible){display:block!important;visibility:hidden!important}
+.contact-floats .contact-tip.is-visible{visibility:visible!important}
+.contact-floats .contact-option .call-float,
+.contact-floats .contact-option .whatsapp-float{flex:0 0 50px!important}
+.contact-floats .contact-option .contact-pending{
+ position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;
+ background:#ffbd3e;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.18);
+ display:none;
+}
+.contact-floats .contact-option .has-pending .contact-pending{display:block}
+.contact-floats .contact-option .call-float,
+.contact-floats .contact-option .whatsapp-float{position:relative}
+.cookie-backdrop.show~.contact-floats{visibility:hidden}
+@media(max-width:700px){
+ .contact-floats{
+  right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+  gap:9px!important;
+ }
+ .contact-option{gap:8px!important}
+ .contact-floats .contact-option .call-float,
+ .contact-floats .contact-option .whatsapp-float{flex-basis:46px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}
+ .contact-floats .contact-tip{max-width:min(205px,calc(100vw - 84px));font-size:10px;padding:9px 11px}
+}
+@supports(height:100dvh){
+ .contact-floats{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(prefers-reduced-motion:reduce){.contact-floats .contact-tip{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -783,33 +823,41 @@ document.querySelectorAll('.service-card').forEach(card=>{
  });
 });
 
-/* Calm, sequential contact prompts with a discreet pending indicator on the other channel. */
+/* Sequential contact prompts: one message at a time, with independent pending dots.
+   Prompts wait until cookie consent is closed and never remain open while the visitor scrolls. */
 (()=>{
  const callTip=document.getElementById('callTip');
  const waTip=document.getElementById('whatsappTip');
  const callButton=document.querySelector('.call-float');
  const waButton=document.querySelector('.contact-option .whatsapp-float');
+ const cookieLayer=document.getElementById('cookieBackdrop');
  if(!callTip||!waTip||!callButton||!waButton)return;
  const channels=[
   {tip:callTip,button:callButton,messages:[
-   'Planning a campaign? Talk through your target market with our team.',
-   'Need the right decision-makers? Let’s discuss your ideal customer profile.',
-   'Get a clear next step for your B2B research. Speak with our team.',
-   'Not sure where to start? A short conversation can help define the brief.'
+   'Want to reach the right decision-makers? Let’s define your ideal customer profile.',
+   'Planning your next campaign? Speak with our team about a focused prospect list.',
+   'A clearer target market starts with the right conversation. We’re here to help.',
+   'Have a sales goal in mind? Let’s discuss a practical research plan.'
   ]},
   {tip:waTip,button:waButton,messages:[
-   'Start with a focused sample. Share your target industry on WhatsApp.',
-   'Tell us the roles and companies you want to reach. We’ll help scope the research.',
-   'Want better-fit prospects, not just a bigger list? Let’s talk requirements.',
-   'Share your goals first. We’ll explain the research process and practical next steps.'
+   'Tell us your target industry. We’ll help you identify the businesses worth reaching.',
+   'Looking for better-fit B2B prospects? Share your requirements with us on WhatsApp.',
+   'Start with a small, focused sample and see whether the data fits your sales goals.',
+   'Share the roles and companies you want to reach. We’ll help scope the research.'
   ]}
  ];
- let active=0,timer=null,scrollTimer=null,paused=false,shown=false;
- let soundPlayed=false,audioReady=false,audioContext=null;
- const hideAll=()=>channels.forEach(c=>{c.tip.classList.remove('is-visible');c.button.classList.remove('has-pending');});
- const setPending=idx=>channels.forEach((c,i)=>c.button.classList.toggle('has-pending',i===idx));
+ let active=0,timer=null,scrollTimer=null,scrolling=false,pausedByCookie=false;
+ let lastIndex=[-1,-1],audioReady=false,soundPlayed=false,audioContext=null;
+ const delayBetween=3600,visibleFor=4200;
+ try{soundPlayed=localStorage.getItem('unimark_contact_chime_v1')==='played';}catch(_){}
+ const hideAll=()=>{
+  channels.forEach(c=>c.tip.classList.remove('is-visible'));
+  channels.forEach(c=>c.button.classList.remove('has-pending'));
+ };
+ const cookieIsOpen=()=>!!(cookieLayer&&cookieLayer.classList.contains('show'));
+ const canShow=()=>!document.hidden&&!scrolling&&!cookieIsOpen()&&!pausedByCookie;
  const chime=()=>{
-  if(soundPlayed||!audioReady||!shown)return;
+  if(soundPlayed||!audioReady)return;
   try{
    audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
    if(audioContext.state==='suspended')audioContext.resume();
@@ -817,48 +865,66 @@ document.querySelectorAll('.service-card').forEach(card=>{
    osc.type='sine';osc.frequency.setValueAtTime(740,audioContext.currentTime);
    osc.frequency.exponentialRampToValueAtTime(988,audioContext.currentTime+.11);
    gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-   gain.gain.exponentialRampToValueAtTime(.025,audioContext.currentTime+.025);
-   gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.19);
-   osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.2);
+   gain.gain.exponentialRampToValueAtTime(.022,audioContext.currentTime+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.18);
+   osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.19);
    soundPlayed=true;try{localStorage.setItem('unimark_contact_chime_v1','played');}catch(_){}
   }catch(_){}
  };
- try{soundPlayed=localStorage.getItem('unimark_contact_chime_v1')==='played';}catch(_){}
  const unlockAudio=()=>{
   if(audioReady)return;
-  try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();audioReady=true;chime();}catch(_){}
+  try{
+   audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+   audioContext.resume();audioReady=true;
+  }catch(_){}
  };
  window.addEventListener('pointerdown',unlockAudio,{once:true,passive:true});
  window.addEventListener('keydown',unlockAudio,{once:true});
- const showNext=()=>{
-  if(paused||document.hidden)return;
+ const schedule=delay=>{
+  clearTimeout(timer);
+  if(canShow())timer=window.setTimeout(showNext,delay);
+ };
+ function showNext(){
+  if(!canShow())return;
   hideAll();
-  const item=channels[active];
-  const previous=item.tip.dataset.messageIndex;
+  const item=channels[active],other=channels[1-active];
   let next=Math.floor(Math.random()*item.messages.length);
-  if(item.messages.length>1&&String(next)===previous)next=(next+1)%item.messages.length;
-  item.tip.dataset.messageIndex=String(next);
+  if(item.messages.length>1&&next===lastIndex[active])next=(next+1)%item.messages.length;
+  lastIndex[active]=next;
   item.tip.textContent=item.messages[next];
   item.tip.classList.add('is-visible');
-  setPending(1-active);
-  shown=true;chime();
+  other.button.classList.add('has-pending');
+  chime();
   timer=window.setTimeout(()=>{
-   hideAll();
+   item.tip.classList.remove('is-visible');
+   other.button.classList.remove('has-pending');
    active=1-active;
-   timer=window.setTimeout(showNext,2600);
-  },4600);
- };
- const schedule=delay=>{clearTimeout(timer);if(!paused)timer=window.setTimeout(showNext,delay);};
+   schedule(delayBetween);
+  },visibleFor);
+ }
  const pauseForScroll=()=>{
-  paused=true;clearTimeout(timer);hideAll();clearTimeout(scrollTimer);
-  scrollTimer=window.setTimeout(()=>{paused=false;schedule(2600);},1100);
+  scrolling=true;clearTimeout(timer);hideAll();clearTimeout(scrollTimer);
+  scrollTimer=window.setTimeout(()=>{
+   scrolling=false;
+   if(!cookieIsOpen())schedule(2400);
+  },900);
  };
  window.addEventListener('scroll',pauseForScroll,{passive:true});
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){clearTimeout(timer);hideAll();}
-  else if(!paused)schedule(1800);
+  else if(canShow())schedule(2200);
  });
- schedule(3000);
+ if(cookieLayer){
+  const observer=new MutationObserver(()=>{
+   if(cookieIsOpen()){
+    pausedByCookie=true;clearTimeout(timer);hideAll();
+   }else{
+    pausedByCookie=false;schedule(3000);
+   }
+  });
+  observer.observe(cookieLayer,{attributes:true,attributeFilter:['class']});
+ }
+ schedule(4500);
 })();
 const networkCanvas=document.getElementById('heroNetwork');
 if(networkCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
