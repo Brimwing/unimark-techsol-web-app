@@ -241,6 +241,40 @@ h1,h2,h3,.brandname{font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif}
  .hero-actions .btn{width:100%}
 }
 
+
+/* TRUSTED-SECTOR MARQUEE + COOKIE CONSENT */
+.sector-marquee{padding:28px 0 34px;background:#f5f9fc;border-top:1px solid #e7eff5;border-bottom:1px solid #e7eff5;overflow:hidden}
+.sector-title{text-align:center;color:#7a8a9c;font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;margin:0 0 19px}
+.marquee-window{overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee-track{display:flex;width:max-content;gap:14px;animation:sector-scroll 34s linear infinite}
+.marquee-window:hover .marquee-track{animation-play-state:paused}
+.sector-pill{display:flex;align-items:center;gap:10px;min-width:170px;padding:15px 19px;background:#fff;border:1px solid #e4edf4;border-radius:12px;box-shadow:0 5px 18px rgba(15,45,75,.045);color:#243a53;font:700 13px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.sector-pill i{font-size:17px;color:#0799c9}
+@keyframes sector-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cookie-backdrop{position:fixed;inset:0;background:rgba(7,20,38,.48);backdrop-filter:blur(5px);z-index:100;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.cookie-backdrop.show{opacity:1;visibility:visible}
+.cookie-panel{width:min(440px,100%);background:#fff;border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:26px;box-shadow:0 28px 90px rgba(4,20,40,.25);transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cookie-backdrop.show .cookie-panel{transform:translateY(0) scale(1)}
+.cookie-mark{width:42px;height:42px;border-radius:12px;background:#eaf8fc;color:#078fbe;display:grid;place-items:center;font-size:19px;margin-bottom:14px}
+.cookie-panel h2{font-size:21px;letter-spacing:-.6px;margin:0 0 9px;color:#13263e}
+.cookie-panel p{font-size:13px;line-height:1.7;color:#63758a;margin:0 0 18px}
+.cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cookie-actions button{border:0;border-radius:9px;padding:13px 12px;font:700 12px 'Inter',sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.cookie-actions button:hover{transform:translateY(-2px)}
+.cookie-accept{background:#078fbe;color:white}
+.cookie-essential{background:#edf3f7;color:#1d334d}
+.cookie-foot{margin-top:14px;font-size:10px;color:#8a99a9}
+.cookie-foot a{color:#078fbe;text-decoration:underline}
+.cookie-settings-link{border:0;background:none;color:#a9bacb;padding:0;font:inherit;cursor:pointer}
+@media(max-width:700px){
+ .sector-marquee{padding:23px 0 26px}
+ .sector-pill{min-width:148px;padding:13px 15px;font-size:12px}
+ .cookie-panel{padding:23px 20px;border-radius:16px}
+ .cookie-panel h2{font-size:19px}
+ .cookie-panel p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.cookie-panel,.cookie-backdrop{transition:none}}
+
 </style>
 </head>
 <body>
@@ -257,6 +291,24 @@ h1,h2,h3,.brandname{font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif}
 <div class="reveal"><span class="eyebrow">B2B Lead Research & Generation</span><h1>Global data.<br><em>Smarter connections.</em></h1><p class="hero-copy">We help IT and SaaS companies find the right businesses and decision-makers through focused research and verified business contact data.</p><div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Explore a project <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-outline" href="#services">Explore services</a></div></div>
 <div class="hero-visual reveal"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85" alt="Business professionals collaborating on a project" fetchpriority="high"><div class="photo-overlay"></div><div class="visual-caption"><strong>The right contacts. Better conversations.</strong></div></div></div>
 </div></section>
+
+<section class="sector-marquee" aria-label="Industries we support">
+ <div class="container"><p class="sector-title">Research for ambitious teams across industries</p></div>
+ <div class="marquee-window"><div class="marquee-track" aria-hidden="true">
+  <span class="sector-pill"><i class="fa-solid fa-cloud"></i> SaaS & Cloud</span>
+  <span class="sector-pill"><i class="fa-solid fa-code"></i> IT Services</span>
+  <span class="sector-pill"><i class="fa-solid fa-shield-halved"></i> Cybersecurity</span>
+  <span class="sector-pill"><i class="fa-solid fa-chart-pie"></i> FinTech</span>
+  <span class="sector-pill"><i class="fa-solid fa-users"></i> HR Technology</span>
+  <span class="sector-pill"><i class="fa-solid fa-network-wired"></i> B2B Services</span>
+  <span class="sector-pill"><i class="fa-solid fa-cloud"></i> SaaS & Cloud</span>
+  <span class="sector-pill"><i class="fa-solid fa-code"></i> IT Services</span>
+  <span class="sector-pill"><i class="fa-solid fa-shield-halved"></i> Cybersecurity</span>
+  <span class="sector-pill"><i class="fa-solid fa-chart-pie"></i> FinTech</span>
+  <span class="sector-pill"><i class="fa-solid fa-users"></i> HR Technology</span>
+  <span class="sector-pill"><i class="fa-solid fa-network-wired"></i> B2B Services</span>
+ </div></div>
+</section>
 <section class="section" id="about"><div class="container about-grid"><div class="about-photo reveal"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=85" alt="Team planning and reviewing business strategy" loading="lazy"><div class="about-badge"><strong>Research first.</strong><span>Relevant prospects, clearer conversations and a more focused sales pipeline.</span></div></div><div class="about-content reveal"><span class="section-kicker">About Unimark Techsol</span><h2>Make every business connection more meaningful.</h2><p>Unimark Techsol helps businesses identify relevant organisations and decision-makers through focused B2B research, contact verification and organised prospect data.</p><p>Our approach is simple: understand your target customer, research relevant organisations and check business contact details before delivery.</p><div class="values"><div class="value"><i class="fa-solid fa-circle-check"></i><div><b>Relevant research</b><small>Built around your target audience.</small></div></div><div class="value"><i class="fa-solid fa-circle-check"></i><div><b>Careful verification</b><small>Clear, organised business data.</small></div></div></div></div></div></section>
 <section class="section services" id="services"><div class="container"><div class="section-head center reveal"><span class="section-kicker">What we do</span><h2>Our solutions</h2><p>Focused B2B research. Clear, useful prospect data.</p></div><div class="service-grid"><article class="service-card reveal"><span class="service-number">01 / SERVICE</span><div class="service-icon"><i class="fa-solid fa-envelope-circle-check"></i></div><h3>Verified Business Emails</h3><p>Reach the right inbox with business contact research and email verification checks.</p><a class="text-link" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Learn more <i class="fa-solid fa-arrow-right"></i></a></article>
 <article class="service-card reveal"><span class="service-number">02 / SERVICE</span><div class="service-icon"><i class="fa-solid fa-bullseye"></i></div><h3>Qualified B2B Leads</h3><p>Build focused prospect lists around your ideal customer profile, industry, company size and decision-maker roles.</p><a class="text-link" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Learn more <i class="fa-solid fa-arrow-right"></i></a></article>
@@ -267,9 +319,41 @@ h1,h2,h3,.brandname{font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif}
 <section class="section board" id="leadership"><div class="container"><div class="section-head center reveal"><span class="section-kicker">Leadership</span><h2>Meet the board</h2><p>Guided by leadership focused on building meaningful business connections.</p></div><div class="board-grid"><article class="board-card reveal"><div class="avatar">TS</div><div><h3>Tabish Shaikh</h3><p>Founder</p></div></article><article class="board-card reveal"><div class="avatar">SW</div><div><h3>Santosh Waghmare</h3><p>CEO / Co-Founder</p></div></article></div></div></section>
 <section class="cta"><div class="container cta-inner"><div><h2>Let's find your next customers.</h2><p>Share your target market and goals. We’ll outline a practical research scope and next steps.</p></div><a class="btn" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Request a project discussion <i class="fa-solid fa-arrow-right"></i></a></div></section>
 </main>
-<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="46" cy="52" r="34" fill="none" stroke="#e84658" stroke-width="3" stroke-dasharray="150 65" transform="rotate(-42 46 52)"/><path d="M18 48a29 29 0 0 1 53-15M20 57c7-25 24-36 43-32M20 66c16-24 35-30 55-24" fill="none" stroke="#079bd2" stroke-width="4"/><g fill="#a8adb5"><rect x="63" y="12" width="10" height="10"/><rect x="76" y="5" width="8" height="8"/><rect x="78" y="22" width="11" height="11"/></g><text x="48" y="55" font-size="19" font-family="Arial" font-weight="bold" fill="#079bd2">U</text></svg><div class="brandname"><span>Unimark Techsol</span><small>Universal Marketing Technical Solutions</small></div></a><p>Global data. Smarter connections. B2B lead research and generation support for growing businesses.</p></div><div class="footer-col"><h4>Explore</h4><a href="#about">About us</a><a href="#services">Our solutions</a><a href="#process">Research process</a><a href="#leadership">Leadership</a></div><div class="footer-col"><h4>Our services</h4><a href="#services">Verified emails</a><a href="#services">Qualified leads</a><a href="#services">Lead generation</a></div><div class="footer-col"><h4>Get in touch</h4><a href="mailto:info@unimarktechsol.com"><i class="fa-regular fa-envelope"></i> info@unimarktechsol.com</a><a href="https://wa.me/919175176792" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +91 91751 76792</a><p><i class="fa-solid fa-globe"></i> Global presence</p></div></div><div class="footer-bottom"><span>© 2026 Unimark Techsol. All rights reserved.<nav class="policy-links" aria-label="Legal policies"><a href="privacy-policy.html">Privacy Policy</a><a href="data-protection.html">Data Protection</a><a href="terms.html">Terms & Conditions</a><a href="payment-refund-policy.html">Payment & Refunds</a></nav></span><span class="powered">Powered by <span>Alliance</span></span></div></div></footer>
+<footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="46" cy="52" r="34" fill="none" stroke="#e84658" stroke-width="3" stroke-dasharray="150 65" transform="rotate(-42 46 52)"/><path d="M18 48a29 29 0 0 1 53-15M20 57c7-25 24-36 43-32M20 66c16-24 35-30 55-24" fill="none" stroke="#079bd2" stroke-width="4"/><g fill="#a8adb5"><rect x="63" y="12" width="10" height="10"/><rect x="76" y="5" width="8" height="8"/><rect x="78" y="22" width="11" height="11"/></g><text x="48" y="55" font-size="19" font-family="Arial" font-weight="bold" fill="#079bd2">U</text></svg><div class="brandname"><span>Unimark Techsol</span><small>Universal Marketing Technical Solutions</small></div></a><p>Global data. Smarter connections. B2B lead research and generation support for growing businesses.</p></div><div class="footer-col"><h4>Explore</h4><a href="#about">About us</a><a href="#services">Our solutions</a><a href="#process">Research process</a><a href="#leadership">Leadership</a></div><div class="footer-col"><h4>Our services</h4><a href="#services">Verified emails</a><a href="#services">Qualified leads</a><a href="#services">Lead generation</a></div><div class="footer-col"><h4>Get in touch</h4><a href="mailto:info@unimarktechsol.com"><i class="fa-regular fa-envelope"></i> info@unimarktechsol.com</a><a href="https://wa.me/919175176792" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +91 91751 76792</a><p><i class="fa-solid fa-globe"></i> Global presence</p></div></div><div class="footer-bottom"><span>© 2026 Unimark Techsol. All rights reserved.<nav class="policy-links" aria-label="Legal policies"><a href="privacy-policy.html">Privacy Policy</a><a href="data-protection.html">Data Protection</a><a href="terms.html">Terms & Conditions</a><a href="payment-refund-policy.html">Payment & Refunds</a><button class="cookie-settings-link" type="button" id="openCookieSettings">Cookie settings</button></nav></span><span class="powered">Powered by <span>Alliance</span></span></div></div></footer>
 <div class="contact-floats" aria-label="Contact Unimark Techsol"><a class="call-float" href="tel:+919175176792" aria-label="Call Unimark Techsol"><i class="fa-solid fa-phone"></i></a><a class="whatsapp-float" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20your%20B2B%20research%20services." target="_blank" rel="noopener" aria-label="Chat with Unimark Techsol on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div>
+
+<div class="cookie-backdrop" id="cookieBackdrop" role="dialog" aria-modal="true" aria-labelledby="cookieTitle" aria-describedby="cookieDescription">
+ <div class="cookie-panel">
+  <div class="cookie-mark"><i class="fa-solid fa-cookie-bite"></i></div>
+  <h2 id="cookieTitle">Your privacy matters.</h2>
+  <p id="cookieDescription">We use only essential browser storage to remember your cookie choice and keep this site working. We do not currently use advertising or analytics cookies. Read our <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+  <div class="cookie-actions">
+   <button class="cookie-accept" id="acceptCookies" type="button">Accept</button>
+   <button class="cookie-essential" id="essentialCookies" type="button">Essential only</button>
+  </div>
+  <div class="cookie-foot">You can change your choice anytime using Cookie settings.</div>
+ </div>
+</div>
 <script>
+
+
+const cookieLayer=document.getElementById('cookieBackdrop');
+const cookieChoiceKey='unimark_cookie_choice_v1';
+const closeCookieNotice=choice=>{
+ try{localStorage.setItem(cookieChoiceKey,choice);}catch(e){}
+ cookieLayer.classList.remove('show');
+};
+const openCookieNotice=()=>cookieLayer.classList.add('show');
+if(cookieLayer){
+ let savedChoice=null;
+ try{savedChoice=localStorage.getItem(cookieChoiceKey);}catch(e){}
+ if(!savedChoice)window.setTimeout(openCookieNotice,900);
+ document.getElementById('acceptCookies').addEventListener('click',()=>closeCookieNotice('accepted'));
+ document.getElementById('essentialCookies').addEventListener('click',()=>closeCookieNotice('essential-only'));
+ document.getElementById('openCookieSettings')?.addEventListener('click',openCookieNotice);
+ cookieLayer.addEventListener('click',e=>{if(e.target===cookieLayer)closeCookieNotice('essential-only');});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cookieLayer.classList.contains('show'))closeCookieNotice('essential-only');});
+}
 
 const networkCanvas=document.getElementById('heroNetwork');
 if(networkCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
