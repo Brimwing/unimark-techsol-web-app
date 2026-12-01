@@ -364,6 +364,27 @@ img{height:auto}
 }
 @media(prefers-reduced-motion:reduce){.contact-tip,.contact-option>a:last-child,.service-card .service-action{transition:none}}
 
+
+/* Fix contact message bubbles: generic floating-link styles must not size them as icon buttons. */
+.contact-floats .contact-option .contact-tip{
+ width:auto;height:auto;min-width:0;min-height:0;display:block;place-items:initial;
+ max-width:225px;padding:10px 13px;margin:0;
+ border:1px solid #e2edf4;border-radius:13px 13px 3px 13px;
+ background:#fff;color:#30445b;font-family:'Plus Jakarta Sans',sans-serif;
+ font-size:11px;font-weight:600;line-height:1.45;text-align:left;white-space:normal;
+ box-shadow:0 7px 22px rgba(10,31,54,.12);
+ opacity:0;transform:translateX(10px);pointer-events:none;
+ transition:opacity .35s ease,transform .35s ease;
+}
+.contact-floats .contact-option .contact-tip.is-visible{opacity:1;transform:translateX(0);pointer-events:auto}
+.contact-floats .contact-option .call-float,
+.contact-floats .contact-option .whatsapp-float{width:50px;height:50px;min-width:50px;min-height:50px;display:grid;place-items:center;padding:0}
+@media(max-width:700px){
+ .contact-floats .contact-option .contact-tip{max-width:min(205px,calc(100vw - 92px));font-size:10px;padding:9px 11px}
+ .contact-floats .contact-option .call-float,
+ .contact-floats .contact-option .whatsapp-float{width:46px;height:46px;min-width:46px;min-height:46px}
+}
+
 </style>
 </head>
 <body>
