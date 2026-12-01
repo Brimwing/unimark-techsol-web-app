@@ -414,6 +414,73 @@ img{height:auto}
 .contact-option>a:last-child{position:relative}
 .contact-option .contact-tip{max-width:245px;font-size:11px;line-height:1.5;padding:11px 14px}
 @media(max-width:700px){.contact-option .contact-tip{max-width:min(220px,calc(100vw - 90px));font-size:10px}}
+
+
+/* INDUSTRY MARQUEE: consistent icon alignment + independent, Safari-safe lanes */
+.sector-marquee .marquee-window{
+  padding:4px 18px;
+  box-sizing:border-box;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%);
+}
+.sector-marquee .marquee-track{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:13px;
+  width:max-content;
+  min-width:max-content;
+  padding:0;
+  will-change:transform;
+  -webkit-animation:sector-scroll-left 52s linear infinite !important;
+  animation:sector-scroll-left 52s linear infinite !important;
+}
+.sector-marquee .marquee-track.marquee-right{
+  -webkit-animation:sector-scroll-left 58s linear infinite reverse !important;
+  animation:sector-scroll-left 58s linear infinite reverse !important;
+}
+.sector-marquee .sector-pill{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:flex-start;
+  gap:11px;
+  min-width:178px;
+  min-height:56px;
+  padding:12px 17px;
+  line-height:1.25;
+}
+.sector-marquee .sector-pill i{
+  display:inline-flex;
+  flex:0 0 21px;
+  width:21px;
+  min-width:21px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1;
+  font-size:17px;
+}
+.sector-marquee .marquee-window:hover .marquee-track,
+.sector-marquee .marquee-window:focus-within .marquee-track{
+  -webkit-animation-play-state:paused !important;
+  animation-play-state:paused !important;
+}
+@media(max-width:760px){
+  .sector-marquee .marquee-window{padding-left:12px;padding-right:12px}
+  .sector-marquee .marquee-track{gap:10px}
+  .sector-marquee .sector-pill{min-width:166px;min-height:52px;padding:11px 14px;gap:9px}
+  .sector-marquee .sector-pill i{flex-basis:20px;width:20px;min-width:20px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sector-marquee .marquee-track,
+  .sector-marquee .marquee-track.marquee-right{
+    -webkit-animation:none !important;animation:none !important;
+    transform:none !important;
+  }
+}
+
 </style>
 </head>
 <body>
