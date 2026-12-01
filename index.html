@@ -481,6 +481,67 @@ img{height:auto}
   }
 }
 
+
+
+/* Keep the contact dock pinned to the visible screen while the page scrolls. */
+html,body{min-height:100%;overscroll-behavior-x:none}
+body>.contact-floats{
+  position:fixed !important;
+  inset:auto max(12px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) auto !important;
+  z-index:999 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-end !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  width:max-content !important;
+  max-width:calc(100vw - 24px) !important;
+  margin:0 !important;
+  padding:0 !important;
+  transform:none !important;
+  translate:none !important;
+  will-change:auto !important;
+  contain:layout style;
+}
+body>.contact-floats .contact-option{
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex:0 0 auto !important;
+  transform:none !important;
+}
+body>.contact-floats .contact-option>a.call-float,
+body>.contact-floats .contact-option>a.whatsapp-float{
+  position:relative !important;
+  flex:0 0 50px !important;
+  width:50px !important;
+  height:50px !important;
+  min-width:50px !important;
+  min-height:50px !important;
+  margin:0 !important;
+  transform:none;
+}
+@media(max-width:700px){
+ body>.contact-floats{
+  right:max(12px, env(safe-area-inset-right, 0px)) !important;
+  bottom:max(14px, env(safe-area-inset-bottom, 0px)) !important;
+  gap:9px !important;
+ }
+ body>.contact-floats .contact-option>a.call-float,
+ body>.contact-floats .contact-option>a.whatsapp-float{
+  flex-basis:46px !important;
+  width:46px !important;height:46px !important;
+  min-width:46px !important;min-height:46px !important;
+ }
+}
+@media(hover:none), (pointer:coarse){
+ body>.contact-floats .contact-option>a.call-float:hover,
+ body>.contact-floats .contact-option>a.whatsapp-float:hover{
+  transform:none !important;
+ }
+}
+
 </style>
 </head>
 <body>
