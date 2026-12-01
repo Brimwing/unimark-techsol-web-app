@@ -407,6 +407,13 @@ img{height:auto}
  .contact-floats .contact-option .contact-tip{max-width:min(205px,calc(100vw - 92px));font-size:10px;padding:9px 11px}
 }
 
+
+/* Discreet unread cue: the other contact channel has a message waiting. */
+.contact-option .contact-pending{position:absolute;right:1px;top:1px;width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:#f2b544;opacity:0;transform:scale(.5);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.contact-option .has-pending .contact-pending{opacity:1;transform:scale(1)}
+.contact-option>a:last-child{position:relative}
+.contact-option .contact-tip{max-width:245px;font-size:11px;line-height:1.5;padding:11px 14px}
+@media(max-width:700px){.contact-option .contact-tip{max-width:min(220px,calc(100vw - 90px));font-size:10px}}
 </style>
 </head>
 <body>
@@ -513,8 +520,8 @@ img{height:auto}
 </main>
 <footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="46" cy="52" r="34" fill="none" stroke="#e84658" stroke-width="3" stroke-dasharray="150 65" transform="rotate(-42 46 52)"/><path d="M18 48a29 29 0 0 1 53-15M20 57c7-25 24-36 43-32M20 66c16-24 35-30 55-24" fill="none" stroke="#079bd2" stroke-width="4"/><g fill="#a8adb5"><rect x="63" y="12" width="10" height="10"/><rect x="76" y="5" width="8" height="8"/><rect x="78" y="22" width="11" height="11"/></g><text x="48" y="55" font-size="19" font-family="Arial" font-weight="bold" fill="#079bd2">U</text></svg><div class="brandname"><span>Unimark Techsol</span><small>Universal Marketing Technical Solutions</small></div></a><p>Global data. Smarter connections. B2B lead research and generation support for growing businesses.</p></div><div class="footer-col"><h4>Explore</h4><a href="#about">About us</a><a href="#services">Our solutions</a><a href="#process">Research process</a><a href="#leadership">Leadership</a></div><div class="footer-col"><h4>Our services</h4><a href="#services">Verified emails</a><a href="#services">Qualified leads</a><a href="#services">Lead generation</a></div><div class="footer-col"><h4>Get in touch</h4><a href="mailto:info@unimarktechsol.com"><i class="fa-regular fa-envelope"></i> info@unimarktechsol.com</a><a href="https://wa.me/919175176792" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +91 91751 76792</a><p><i class="fa-solid fa-globe"></i> Global presence</p></div></div><div class="footer-bottom"><span>© 2026 Unimark Techsol. All rights reserved.<nav class="policy-links" aria-label="Legal policies"><a href="privacy-policy.html">Privacy Policy</a><a href="data-protection.html">Data Protection</a><a href="terms.html">Terms & Conditions</a><a href="payment-refund-policy.html">Payment & Refunds</a><button class="cookie-settings-link" type="button" id="openCookieSettings">Cookie settings</button></nav></span><span class="powered">Powered by <span>Alliance</span></span></div></div></footer>
 <div class="contact-floats" aria-label="Contact Unimark Techsol">
- <div class="contact-option call-option"><a class="contact-tip" id="callTip" href="tel:+919175176792">Need a quick answer? Speak with our team.</a><a class="call-float" href="tel:+919175176792" aria-label="Call Unimark Techsol"><i class="fa-solid fa-phone"></i></a></div>
- <div class="contact-option whatsapp-option"><a class="contact-tip" id="whatsappTip" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20your%20B2B%20research%20services." target="_blank" rel="noopener">Tell us what kind of leads you need.</a><a class="whatsapp-float" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20your%20B2B%20research%20services." target="_blank" rel="noopener" aria-label="Chat with Unimark Techsol on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div>
+ <div class="contact-option call-option"><a class="contact-tip" id="callTip" href="tel:+919175176792">Need a quick answer? Speak with our team.</a><a class="call-float" href="tel:+919175176792" aria-label="Call Unimark Techsol"><i class="fa-solid fa-phone"></i><span class="contact-pending" aria-hidden="true"></span></a></div>
+ <div class="contact-option whatsapp-option"><a class="contact-tip" id="whatsappTip" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20your%20B2B%20research%20services." target="_blank" rel="noopener">Tell us what kind of leads you need.</a><a class="whatsapp-float" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20your%20B2B%20research%20services." target="_blank" rel="noopener" aria-label="Chat with Unimark Techsol on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span class="contact-pending" aria-hidden="true"></span></a></div>
 </div>
 
 <div class="cookie-backdrop" id="cookieBackdrop" role="dialog" aria-modal="true" aria-labelledby="cookieTitle" aria-describedby="cookieDescription">
@@ -648,76 +655,83 @@ document.querySelectorAll('.service-card').forEach(card=>{
  });
 });
 
-/* One contact prompt at a time: call, dismiss, WhatsApp, dismiss. Pause while the visitor scrolls. */
+/* Calm, sequential contact prompts with a discreet pending indicator on the other channel. */
 (()=>{
  const callTip=document.getElementById('callTip');
  const waTip=document.getElementById('whatsappTip');
- if(!callTip||!waTip)return;
- const callMessages=[
-  'Need a quick answer? Speak with our team.',
-  'Have a project question? We are happy to talk.',
-  'Prefer a direct conversation? Give us a call.',
-  'Let’s understand your target market together.'
+ const callButton=document.querySelector('.call-float');
+ const waButton=document.querySelector('.contact-option .whatsapp-float');
+ if(!callTip||!waTip||!callButton||!waButton)return;
+ const channels=[
+  {tip:callTip,button:callButton,messages:[
+   'Planning a campaign? Talk through your target market with our team.',
+   'Need the right decision-makers? Let’s discuss your ideal customer profile.',
+   'Get a clear next step for your B2B research. Speak with our team.',
+   'Not sure where to start? A short conversation can help define the brief.'
+  ]},
+  {tip:waTip,button:waButton,messages:[
+   'Start with a focused sample. Share your target industry on WhatsApp.',
+   'Tell us the roles and companies you want to reach. We’ll help scope the research.',
+   'Want better-fit prospects, not just a bigger list? Let’s talk requirements.',
+   'Share your goals first. We’ll explain the research process and practical next steps.'
+  ]}
  ];
- const waMessages=[
-  'Tell us what kind of leads you need.',
-  'Share your target industry and ideal customer.',
-  'Want to start with a small sample? Message us.',
-  'Have a campaign in mind? Let’s plan it together.'
- ];
- const tips=[callTip,waTip];
- let active=0,timer=null,scrollTimer=null,paused=false,firstBubbleShown=false;
+ let active=0,timer=null,scrollTimer=null,paused=false,shown=false;
  let soundPlayed=false,audioReady=false,audioContext=null;
- const hideAll=()=>tips.forEach(el=>el.classList.remove('is-visible'));
- const playFirstChime=()=>{
-  if(soundPlayed||!audioReady||!firstBubbleShown)return;
+ const hideAll=()=>channels.forEach(c=>{c.tip.classList.remove('is-visible');c.button.classList.remove('has-pending');});
+ const setPending=idx=>channels.forEach((c,i)=>c.button.classList.toggle('has-pending',i===idx));
+ const chime=()=>{
+  if(soundPlayed||!audioReady||!shown)return;
   try{
    audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
    if(audioContext.state==='suspended')audioContext.resume();
    const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-   osc.type='sine';osc.frequency.setValueAtTime(880,audioContext.currentTime);
-   osc.frequency.exponentialRampToValueAtTime(1174,audioContext.currentTime+.12);
+   osc.type='sine';osc.frequency.setValueAtTime(740,audioContext.currentTime);
+   osc.frequency.exponentialRampToValueAtTime(988,audioContext.currentTime+.11);
    gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-   gain.gain.exponentialRampToValueAtTime(.045,audioContext.currentTime+.025);
-   gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.22);
-   osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.23);
+   gain.gain.exponentialRampToValueAtTime(.025,audioContext.currentTime+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.19);
+   osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.2);
    soundPlayed=true;try{localStorage.setItem('unimark_contact_chime_v1','played');}catch(_){}
   }catch(_){}
  };
  try{soundPlayed=localStorage.getItem('unimark_contact_chime_v1')==='played';}catch(_){}
  const unlockAudio=()=>{
   if(audioReady)return;
-  try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();audioReady=true;playFirstChime();}catch(_){}
+  try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();audioReady=true;chime();}catch(_){}
  };
  window.addEventListener('pointerdown',unlockAudio,{once:true,passive:true});
  window.addEventListener('keydown',unlockAudio,{once:true});
- const messageFor=(el,kind)=>{
-  const pool=kind==='call'?callMessages:waMessages;
-  const daySeed=Number(new Date().toISOString().slice(0,10).replace(/-/g,''))%pool.length;
-  el.textContent=pool[(daySeed+Math.floor(Math.random()*pool.length))%pool.length];
- };
- const schedule=(delay)=>{clearTimeout(timer);if(!paused)timer=window.setTimeout(showNext,delay);};
- function showNext(){
+ const showNext=()=>{
   if(paused||document.hidden)return;
   hideAll();
-  const el=tips[active];
-  messageFor(el,active===0?'call':'whatsapp');
-  el.classList.add('is-visible');
-  if(!firstBubbleShown){firstBubbleShown=true;playFirstChime();}
-  // Keep each message readable for 4 seconds, then hide it before the other appears.
-  schedule(4000);
-  active=1-active;
-  timer=window.setTimeout(()=>{hideAll();schedule(3000);},4000);
- }
- function pauseForScroll(){
+  const item=channels[active];
+  const previous=item.tip.dataset.messageIndex;
+  let next=Math.floor(Math.random()*item.messages.length);
+  if(item.messages.length>1&&String(next)===previous)next=(next+1)%item.messages.length;
+  item.tip.dataset.messageIndex=String(next);
+  item.tip.textContent=item.messages[next];
+  item.tip.classList.add('is-visible');
+  setPending(1-active);
+  shown=true;chime();
+  timer=window.setTimeout(()=>{
+   hideAll();
+   active=1-active;
+   timer=window.setTimeout(showNext,2600);
+  },4600);
+ };
+ const schedule=delay=>{clearTimeout(timer);if(!paused)timer=window.setTimeout(showNext,delay);};
+ const pauseForScroll=()=>{
   paused=true;clearTimeout(timer);hideAll();clearTimeout(scrollTimer);
-  scrollTimer=window.setTimeout(()=>{paused=false;schedule(2200);},1400);
- }
+  scrollTimer=window.setTimeout(()=>{paused=false;schedule(2600);},1100);
+ };
  window.addEventListener('scroll',pauseForScroll,{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);hideAll();}else if(!paused)schedule(1800);});
- schedule(3200);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){clearTimeout(timer);hideAll();}
+  else if(!paused)schedule(1800);
+ });
+ schedule(3000);
 })();
-
 const networkCanvas=document.getElementById('heroNetwork');
 if(networkCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  const ctx=networkCanvas.getContext('2d');let points=[],w=0,hc=0,raf=0;
