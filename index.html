@@ -164,6 +164,83 @@ footer{padding:42px 0 18px}
  .hero-network{display:none}
 }
 
+
+/* FINAL MOBILE-FIRST POLISH */
+:root{--ink:#14243a;--muted:#64758a}
+body{font-family:'Inter',Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.brandname{font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif}
+.container{width:min(1160px,calc(100% - 40px))}
+.hero{padding:68px 0 62px;background:#f4f8fb}
+.hero-grid{gap:44px}
+.hero h1{font-size:clamp(40px,4.7vw,60px);line-height:1.13;letter-spacing:-2.2px;margin:16px 0}
+.hero-copy{font-size:15px;line-height:1.7;max-width:530px;color:#53657a}
+.hero-actions{margin-top:24px;gap:11px}
+.btn{min-height:48px;padding:13px 18px;font-size:13px}
+.hero .btn-outline{color:#14243a;border:1px solid #b8c7d5;background:transparent}
+.hero .btn-outline:hover{color:#fff;background:#14243a;border-color:#14243a}
+.hero .btn-primary{background:#0799c9;color:#fff}
+.hero-photo{height:330px}
+.visual-caption strong{font-size:17px}
+.hero-network{opacity:.28}
+.eyebrow{font-size:10px;letter-spacing:1.35px}
+.section{padding:66px 0}
+.section-head{margin-bottom:28px}
+.section-head.center{margin-bottom:30px}
+.section-head p,.about-content p{font-size:13px;line-height:1.7}
+.service-card{padding:23px 22px}
+.service-icon{margin:18px 0 15px}
+.service-card p{min-height:0;margin-bottom:10px}
+.text-link{font-size:11px}
+.process-grid{margin-top:28px}
+.process-step h3{font-size:15px}
+.process-step p{font-size:11px;line-height:1.65}
+.why-card{padding:20px 17px}
+.why-card p{line-height:1.65}
+.values{margin-top:20px;gap:13px}
+.value small{line-height:1.5}
+.cta{padding:48px 0}
+.cta h2{font-size:30px}
+.contact-floats{position:fixed;right:17px;bottom:18px;z-index:40;display:flex;gap:10px;align-items:center}
+.contact-floats a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(10,31,54,.2);transition:transform .25s,box-shadow .25s}
+.contact-floats a:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 28px rgba(10,31,54,.25)}
+.call-float{background:#087fb8}
+.whatsapp-float{position:static;background:#20bf70;font-size:25px}
+.service-card,.why-card,.board-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.service-card:hover,.why-card:hover,.board-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(12,35,62,.09)}
+@media(max-width:700px){
+ .container{width:calc(100% - 32px)}
+ .hero{padding:46px 0 42px}
+ .hero-grid{gap:30px}
+ .hero h1{font-size:clamp(36px,9vw,43px);letter-spacing:-1.8px;line-height:1.13;margin:14px 0}
+ .hero-copy{font-size:14px;line-height:1.65}
+ .hero-actions{margin-top:20px}
+ .hero-actions .btn{width:auto;min-width:0;flex:1;padding:12px 12px;font-size:12px;gap:7px}
+ .hero-photo{height:250px}
+ .visual-caption{left:17px;right:17px;bottom:17px}
+ .visual-caption strong{font-size:15px}
+ .section{padding:52px 0}
+ .section-head{margin-bottom:24px}
+ .section-head.center{margin-bottom:26px}
+ .service-grid{gap:12px}
+ .service-card{padding:20px}
+ .service-icon{width:42px;height:42px;font-size:18px;margin:15px 0 12px}
+ .service-card h3{font-size:17px}
+ .process-grid{row-gap:24px}
+ .process-step{padding:0 12px}
+ .why-grid{gap:10px}
+ .why-card{padding:17px 14px}
+ .why-card i{margin-bottom:12px}
+ .audience-grid{gap:25px}
+ .audience-list{gap:11px}
+ .contact-floats{right:13px;bottom:14px;gap:8px}
+ .contact-floats a{width:46px;height:46px;font-size:18px}
+ .contact-floats .whatsapp-float{font-size:23px}
+}
+@media(max-width:380px){
+ .hero-actions{flex-direction:column}
+ .hero-actions .btn{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -177,21 +254,21 @@ footer{padding:42px 0 18px}
 </div></header>
 <main>
 <section class="hero" id="home"><canvas class="hero-network" id="heroNetwork" aria-hidden="true"></canvas><div class="container hero-grid">
-<div class="reveal"><span class="eyebrow">B2B Lead Research & Generation</span><h1>Global data.<br><em>Smarter connections.</em></h1><p class="hero-copy">Find the businesses that matter. We help IT and SaaS teams identify relevant companies and decision-makers through focused B2B research and carefully checked business contact data.</p><div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Explore a project <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-outline" href="#services">Explore services</a></div><div class="hero-note"><i class="fa-solid fa-circle-check"></i> Start with a small sample. Evaluate the fit before scaling.</div></div>
-<div class="hero-visual reveal"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85" alt="Business professionals collaborating on a project" fetchpriority="high"><div class="photo-overlay"></div><div class="visual-caption"><strong>Connect with the right decision-makers.</strong><span>Research-led prospecting for business growth.</span></div></div></div>
+<div class="reveal"><span class="eyebrow">B2B Lead Research & Generation</span><h1>Global data.<br><em>Smarter connections.</em></h1><p class="hero-copy">We help IT and SaaS companies find the right businesses and decision-makers through focused research and verified business contact data.</p><div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Explore a project <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-outline" href="#services">Explore services</a></div></div>
+<div class="hero-visual reveal"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85" alt="Business professionals collaborating on a project" fetchpriority="high"><div class="photo-overlay"></div><div class="visual-caption"><strong>The right contacts. Better conversations.</strong></div></div></div>
 </div></section>
-<section class="section" id="about"><div class="container about-grid"><div class="about-photo reveal"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=85" alt="Team planning and reviewing business strategy" loading="lazy"><div class="about-badge"><strong>Research first.</strong><span>Relevant prospects, clearer conversations and a more focused sales pipeline.</span></div></div><div class="about-content reveal"><span class="section-kicker">About Unimark Techsol</span><h2>Make every business connection more meaningful.</h2><p>Unimark Techsol is building a focused B2B lead research and generation service for companies that want to reach the right organisations and decision-makers. We combine audience understanding, structured research and contact verification to help sales teams spend more time on relevant conversations.</p><p>Our approach starts with your target customer profile. We research the market, organise prospect information and apply quality checks before presenting a list for your review.</p><div class="values"><div class="value"><i class="fa-solid fa-circle-check"></i><div><b>Audience-first research</b><small>Work from your ideal customer profile.</small></div></div><div class="value"><i class="fa-solid fa-circle-check"></i><div><b>Quality-led delivery</b><small>Structured checks and clear records.</small></div></div><div class="value"><i class="fa-solid fa-circle-check"></i><div><b>Clear communication</b><small>Transparent scope and deliverables.</small></div></div><div class="value"><i class="fa-solid fa-circle-check"></i><div><b>Flexible engagement</b><small>Begin with a small pilot project.</small></div></div></div></div></div></section>
-<section class="section services" id="services"><div class="container"><div class="section-head center reveal"><span class="section-kicker">What we do</span><h2>Our solutions</h2><p>Practical prospecting support for teams that need better data, a clearer target audience and a consistent way to build pipeline.</p></div><div class="service-grid"><article class="service-card reveal"><span class="service-number">01 / SERVICE</span><div class="service-icon"><i class="fa-solid fa-envelope-circle-check"></i></div><h3>Verified Business Emails</h3><p>Reach the right inbox with business contact research and email verification checks.</p><a class="text-link" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Explore this service <i class="fa-solid fa-arrow-right"></i></a></article>
-<article class="service-card reveal"><span class="service-number">02 / SERVICE</span><div class="service-icon"><i class="fa-solid fa-bullseye"></i></div><h3>Qualified B2B Leads</h3><p>Build focused prospect lists around your ideal customer profile, industry, company size and decision-maker roles.</p><a class="text-link" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Explore this service <i class="fa-solid fa-arrow-right"></i></a></article>
-<article class="service-card reveal"><span class="service-number">03 / SERVICE</span><div class="service-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Lead Generation Campaigns</h3><p>Turn a clear target market into an organised prospecting workflow, from research to outreach-ready data.</p><a class="text-link" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Explore this service <i class="fa-solid fa-arrow-right"></i></a></article></div></div></section>
-<section class="section" id="process"><div class="container"><div class="section-head reveal"><span class="section-kicker">How we work</span><h2>A clear, quality-focused workflow.</h2><p>Every engagement begins by understanding who you want to reach. The scope and checks are agreed before research begins.</p></div><div class="process-grid"><div class="process-step reveal"><div class="step-no">01</div><h3>Understand your audience</h3><p>Define target industries, locations, company criteria and decision-maker roles.</p></div><div class="process-step reveal"><div class="step-no">02</div><h3>Research relevant companies</h3><p>Identify organisations that align with the agreed customer profile.</p></div><div class="process-step reveal"><div class="step-no">03</div><h3>Verify & qualify</h3><p>Review contact details, check fit against agreed criteria and remove duplicates.</p></div><div class="process-step reveal"><div class="step-no">04</div><h3>Deliver & review</h3><p>Share an organised dataset, review feedback and agree on next steps.</p></div></div></div></section>
-<section class="section why" id="why"><div class="container"><div class="section-head center reveal"><span class="section-kicker">The Unimark approach</span><h2>Why work with Unimark Techsol?</h2><p>We focus on the foundations of effective B2B prospecting: relevance, careful research and dependable communication.</p></div><div class="why-grid"><div class="why-card reveal"><i class="fa-solid fa-crosshairs"></i><h3>Relevant targeting</h3><p>Research aligned with your target market, not random contact volume.</p></div><div class="why-card reveal"><i class="fa-solid fa-shield-halved"></i><h3>Verification-minded</h3><p>Contact checks and transparent status notes as part of the agreed scope.</p></div><div class="why-card reveal"><i class="fa-solid fa-list-check"></i><h3>Organised delivery</h3><p>Structured prospect information that is easier for sales teams to review.</p></div><div class="why-card reveal"><i class="fa-solid fa-handshake-angle"></i><h3>Pilot-friendly</h3><p>Evaluate a small sample before deciding on a larger engagement.</p></div></div></div></section>
-<section class="section"><div class="container audience-grid"><div class="reveal"><span class="section-kicker">Who we support</span><h2>Built for teams selling to businesses.</h2><p style="color:var(--muted);font-size:14px">Our initial focus is on IT and SaaS businesses looking to identify potential customers, partners and relevant decision-makers.</p><div class="audience-list"><div><i class="fa-solid fa-check"></i><span>IT services and technology companies</span></div><div><i class="fa-solid fa-check"></i><span>SaaS and software product businesses</span></div><div><i class="fa-solid fa-check"></i><span>B2B sales and business development teams</span></div><div><i class="fa-solid fa-check"></i><span>Growing businesses exploring new markets</span></div></div></div><div class="audience-photo reveal"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1100&q=85" alt="Business team working together around a table" loading="lazy"></div></div></section>
+<section class="section" id="about"><div class="container about-grid"><div class="about-photo reveal"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=85" alt="Team planning and reviewing business strategy" loading="lazy"><div class="about-badge"><strong>Research first.</strong><span>Relevant prospects, clearer conversations and a more focused sales pipeline.</span></div></div><div class="about-content reveal"><span class="section-kicker">About Unimark Techsol</span><h2>Make every business connection more meaningful.</h2><p>Unimark Techsol helps businesses identify relevant organisations and decision-makers through focused B2B research, contact verification and organised prospect data.</p><p>Our approach is simple: understand your target customer, research relevant organisations and check business contact details before delivery.</p><div class="values"><div class="value"><i class="fa-solid fa-circle-check"></i><div><b>Relevant research</b><small>Built around your target audience.</small></div></div><div class="value"><i class="fa-solid fa-circle-check"></i><div><b>Careful verification</b><small>Clear, organised business data.</small></div></div></div></div></div></section>
+<section class="section services" id="services"><div class="container"><div class="section-head center reveal"><span class="section-kicker">What we do</span><h2>Our solutions</h2><p>Focused B2B research. Clear, useful prospect data.</p></div><div class="service-grid"><article class="service-card reveal"><span class="service-number">01 / SERVICE</span><div class="service-icon"><i class="fa-solid fa-envelope-circle-check"></i></div><h3>Verified Business Emails</h3><p>Reach the right inbox with business contact research and email verification checks.</p><a class="text-link" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Learn more <i class="fa-solid fa-arrow-right"></i></a></article>
+<article class="service-card reveal"><span class="service-number">02 / SERVICE</span><div class="service-icon"><i class="fa-solid fa-bullseye"></i></div><h3>Qualified B2B Leads</h3><p>Build focused prospect lists around your ideal customer profile, industry, company size and decision-maker roles.</p><a class="text-link" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Learn more <i class="fa-solid fa-arrow-right"></i></a></article>
+<article class="service-card reveal"><span class="service-number">03 / SERVICE</span><div class="service-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Lead Generation Campaigns</h3><p>Turn a clear target market into an organised prospecting workflow, from research to outreach-ready data.</p><a class="text-link" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Learn more <i class="fa-solid fa-arrow-right"></i></a></article></div></div></section>
+<section class="section" id="process"><div class="container"><div class="section-head reveal"><span class="section-kicker">How we work</span><h2>A clear, quality-focused workflow.</h2><p>Four simple steps, from target audience to delivery.</p></div><div class="process-grid"><div class="process-step reveal"><div class="step-no">01</div><h3>Understand your audience</h3><p>Define target industries, locations, company criteria and decision-maker roles.</p></div><div class="process-step reveal"><div class="step-no">02</div><h3>Research relevant companies</h3><p>Identify organisations that align with the agreed customer profile.</p></div><div class="process-step reveal"><div class="step-no">03</div><h3>Verify & qualify</h3><p>Review contact details, check fit against agreed criteria and remove duplicates.</p></div><div class="process-step reveal"><div class="step-no">04</div><h3>Deliver & review</h3><p>Share an organised dataset, review feedback and agree on next steps.</p></div></div></div></section>
+<section class="section why" id="why"><div class="container"><div class="section-head center reveal"><span class="section-kicker">The Unimark approach</span><h2>Why work with Unimark Techsol?</h2><p>Relevant targeting. Reliable research. Clear delivery.</p></div><div class="why-grid"><div class="why-card reveal"><i class="fa-solid fa-crosshairs"></i><h3>Relevant targeting</h3><p>Research aligned with your target market, not random contact volume.</p></div><div class="why-card reveal"><i class="fa-solid fa-shield-halved"></i><h3>Verification-minded</h3><p>Contact checks and transparent status notes as part of the agreed scope.</p></div><div class="why-card reveal"><i class="fa-solid fa-list-check"></i><h3>Organised delivery</h3><p>Structured prospect information that is easier for sales teams to review.</p></div><div class="why-card reveal"><i class="fa-solid fa-handshake-angle"></i><h3>Pilot-friendly</h3><p>Evaluate a small sample before deciding on a larger engagement.</p></div></div></div></section>
+<section class="section"><div class="container audience-grid"><div class="reveal"><span class="section-kicker">Who we support</span><h2>Built for teams selling to businesses.</h2><p style="color:var(--muted);font-size:14px">For IT and SaaS businesses looking to reach relevant companies and decision-makers.</p><div class="audience-list"><div><i class="fa-solid fa-check"></i><span>IT services and SaaS companies</span></div><div><i class="fa-solid fa-check"></i><span>B2B sales teams and growing businesses</span></div></div></div><div class="audience-photo reveal"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1100&q=85" alt="Business team working together around a table" loading="lazy"></div></div></section>
 <section class="section board" id="leadership"><div class="container"><div class="section-head center reveal"><span class="section-kicker">Leadership</span><h2>Meet the board</h2><p>Guided by leadership focused on building meaningful business connections.</p></div><div class="board-grid"><article class="board-card reveal"><div class="avatar">TS</div><div><h3>Tabish Shaikh</h3><p>Founder</p></div></article><article class="board-card reveal"><div class="avatar">SW</div><div><h3>Santosh Waghmare</h3><p>CEO / Co-Founder</p></div></article></div></div></section>
 <section class="cta"><div class="container cta-inner"><div><h2>Let's find your next customers.</h2><p>Share your target market and goals. We’ll outline a practical research scope and next steps.</p></div><a class="btn" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener">Request a project discussion <i class="fa-solid fa-arrow-right"></i></a></div></section>
 </main>
 <footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="46" cy="52" r="34" fill="none" stroke="#e84658" stroke-width="3" stroke-dasharray="150 65" transform="rotate(-42 46 52)"/><path d="M18 48a29 29 0 0 1 53-15M20 57c7-25 24-36 43-32M20 66c16-24 35-30 55-24" fill="none" stroke="#079bd2" stroke-width="4"/><g fill="#a8adb5"><rect x="63" y="12" width="10" height="10"/><rect x="76" y="5" width="8" height="8"/><rect x="78" y="22" width="11" height="11"/></g><text x="48" y="55" font-size="19" font-family="Arial" font-weight="bold" fill="#079bd2">U</text></svg><div class="brandname"><span>Unimark Techsol</span><small>Universal Marketing Technical Solutions</small></div></a><p>Global data. Smarter connections. B2B lead research and generation support for growing businesses.</p></div><div class="footer-col"><h4>Explore</h4><a href="#about">About us</a><a href="#services">Our solutions</a><a href="#process">Research process</a><a href="#leadership">Leadership</a></div><div class="footer-col"><h4>Our services</h4><a href="#services">Verified emails</a><a href="#services">Qualified leads</a><a href="#services">Lead generation</a></div><div class="footer-col"><h4>Get in touch</h4><a href="mailto:info@unimarktechsol.com"><i class="fa-regular fa-envelope"></i> info@unimarktechsol.com</a><a href="https://wa.me/919175176792" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +91 91751 76792</a><p><i class="fa-solid fa-globe"></i> Global presence</p></div></div><div class="footer-bottom"><span>© 2026 Unimark Techsol. All rights reserved.<nav class="policy-links" aria-label="Legal policies"><a href="privacy-policy.html">Privacy Policy</a><a href="data-protection.html">Data Protection</a><a href="terms.html">Terms & Conditions</a><a href="payment-refund-policy.html">Payment & Refunds</a></nav></span><span class="powered">Powered by <span>Alliance</span></span></div></div></footer>
-<a class="whatsapp-float" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20a%20lead%20generation%20pilot." target="_blank" rel="noopener" aria-label="Chat with Unimark Techsol on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<div class="contact-floats" aria-label="Contact Unimark Techsol"><a class="call-float" href="tel:+919175176792" aria-label="Call Unimark Techsol"><i class="fa-solid fa-phone"></i></a><a class="whatsapp-float" href="https://wa.me/919175176792?text=Hello%20Unimark%20Techsol%2C%20I%27d%20like%20to%20discuss%20your%20B2B%20research%20services." target="_blank" rel="noopener" aria-label="Chat with Unimark Techsol on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div>
 <script>
 
 const networkCanvas=document.getElementById('heroNetwork');
