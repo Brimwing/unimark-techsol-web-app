@@ -385,6 +385,28 @@ img{height:auto}
  .contact-floats .contact-option .whatsapp-float{width:46px;height:46px;min-width:46px;min-height:46px}
 }
 
+
+/* Contact prompts float beside their icons and never occupy layout space. */
+.contact-floats .contact-option{position:relative}
+.contact-floats .contact-option .contact-tip{
+ position:absolute;right:calc(100% + 10px);top:50%;
+ width:max-content;max-width:225px;height:auto;min-width:0;min-height:0;
+ display:block;padding:10px 13px;margin:0;white-space:normal;
+ border:1px solid #e2edf4;border-radius:13px 13px 3px 13px;
+ background:#fff;color:#30445b;font-family:'Plus Jakarta Sans',sans-serif;
+ font-size:11px;font-weight:600;line-height:1.45;text-align:left;
+ box-shadow:0 7px 22px rgba(10,31,54,.12);
+ opacity:0;visibility:hidden;pointer-events:none;
+ transform:translate(8px,-50%);
+ transition:opacity .3s ease,transform .3s ease,visibility .3s ease;
+}
+.contact-floats .contact-option .contact-tip.is-visible{
+ opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%);
+}
+@media(max-width:700px){
+ .contact-floats .contact-option .contact-tip{max-width:min(205px,calc(100vw - 92px));font-size:10px;padding:9px 11px}
+}
+
 </style>
 </head>
 <body>
@@ -626,15 +648,15 @@ document.querySelectorAll('.service-card').forEach(card=>{
  });
 });
 
-/* Helpful contact prompts: two independent rotating hints, with one first-visit chime. */
+/* One contact prompt at a time: call, dismiss, WhatsApp, dismiss. Pause while the visitor scrolls. */
 (()=>{
  const callTip=document.getElementById('callTip');
  const waTip=document.getElementById('whatsappTip');
  if(!callTip||!waTip)return;
  const callMessages=[
   'Need a quick answer? Speak with our team.',
-  'Prefer a direct conversation? Give us a call.',
   'Have a project question? We are happy to talk.',
+  'Prefer a direct conversation? Give us a call.',
   'Let’s understand your target market together.'
  ];
  const waMessages=[
@@ -643,14 +665,12 @@ document.querySelectorAll('.service-card').forEach(card=>{
   'Want to start with a small sample? Message us.',
   'Have a campaign in mind? Let’s plan it together.'
  ];
- const dayKey=new Date().toISOString().slice(0,10);
- const pick=(items,salt)=>items[(Math.floor(Math.random()*items.length)+Number(dayKey.replaceAll('-',''))%items.length+salt)%items.length];
- const callPool=[...callMessages],waPool=[...waMessages];
- let callIndex=Math.floor(Math.random()*callPool.length),waIndex=Math.floor(Math.random()*waPool.length);
- const setMessage=(el,pool,index)=>{el.textContent=pool[index%pool.length];el.classList.add('is-visible');};
- let soundPlayed=false,audioReady=false,audioContext=null,firstPromptShown=false;
+ const tips=[callTip,waTip];
+ let active=0,timer=null,scrollTimer=null,paused=false,firstBubbleShown=false;
+ let soundPlayed=false,audioReady=false,audioContext=null;
+ const hideAll=()=>tips.forEach(el=>el.classList.remove('is-visible'));
  const playFirstChime=()=>{
-  if(soundPlayed||!audioReady||!firstPromptShown)return;
+  if(soundPlayed||!audioReady||!firstBubbleShown)return;
   try{
    audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
    if(audioContext.state==='suspended')audioContext.resume();
@@ -658,11 +678,10 @@ document.querySelectorAll('.service-card').forEach(card=>{
    osc.type='sine';osc.frequency.setValueAtTime(880,audioContext.currentTime);
    osc.frequency.exponentialRampToValueAtTime(1174,audioContext.currentTime+.12);
    gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-   gain.gain.exponentialRampToValueAtTime(.055,audioContext.currentTime+.025);
-   gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.24);
-   osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.25);
-   soundPlayed=true;
-   try{localStorage.setItem('unimark_contact_chime_v1','played');}catch(_){}
+   gain.gain.exponentialRampToValueAtTime(.045,audioContext.currentTime+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.22);
+   osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.23);
+   soundPlayed=true;try{localStorage.setItem('unimark_contact_chime_v1','played');}catch(_){}
   }catch(_){}
  };
  try{soundPlayed=localStorage.getItem('unimark_contact_chime_v1')==='played';}catch(_){}
@@ -672,20 +691,31 @@ document.querySelectorAll('.service-card').forEach(card=>{
  };
  window.addEventListener('pointerdown',unlockAudio,{once:true,passive:true});
  window.addEventListener('keydown',unlockAudio,{once:true});
- window.setTimeout(()=>{
-  firstPromptShown=true;
-  setMessage(callTip,callPool,callIndex);
-  setMessage(waTip,waPool,waIndex);
-  playFirstChime();
- },3200);
- window.setInterval(()=>{
-  callIndex=(callIndex+1+Math.floor(Math.random()*2))%callPool.length;
-  setMessage(callTip,callPool,callIndex);
- },11500);
- window.setInterval(()=>{
-  waIndex=(waIndex+1+Math.floor(Math.random()*2))%waPool.length;
-  setMessage(waTip,waPool,waIndex);
- },14300);
+ const messageFor=(el,kind)=>{
+  const pool=kind==='call'?callMessages:waMessages;
+  const daySeed=Number(new Date().toISOString().slice(0,10).replace(/-/g,''))%pool.length;
+  el.textContent=pool[(daySeed+Math.floor(Math.random()*pool.length))%pool.length];
+ };
+ const schedule=(delay)=>{clearTimeout(timer);if(!paused)timer=window.setTimeout(showNext,delay);};
+ function showNext(){
+  if(paused||document.hidden)return;
+  hideAll();
+  const el=tips[active];
+  messageFor(el,active===0?'call':'whatsapp');
+  el.classList.add('is-visible');
+  if(!firstBubbleShown){firstBubbleShown=true;playFirstChime();}
+  // Keep each message readable for 4 seconds, then hide it before the other appears.
+  schedule(4000);
+  active=1-active;
+  timer=window.setTimeout(()=>{hideAll();schedule(3000);},4000);
+ }
+ function pauseForScroll(){
+  paused=true;clearTimeout(timer);hideAll();clearTimeout(scrollTimer);
+  scrollTimer=window.setTimeout(()=>{paused=false;schedule(2200);},1400);
+ }
+ window.addEventListener('scroll',pauseForScroll,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);hideAll();}else if(!paused)schedule(1800);});
+ schedule(3200);
 })();
 
 const networkCanvas=document.getElementById('heroNetwork');
