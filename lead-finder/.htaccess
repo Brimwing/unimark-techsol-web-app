@@ -1,5 +1,5 @@
 Options -Indexes
-<FilesMatch "(?i)(^\.|\.sql$|\.log$|\.csv$|\.md$|config\.php$|composer\.(json|lock)$)">
+<FilesMatch "(?i)(^\.|\.sql$|\.log$|\.md$|config\.php$|composer\.(json|lock)$)">
   Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>
