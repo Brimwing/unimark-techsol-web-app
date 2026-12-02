@@ -34,9 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $db = lf_db();
             $ipHash = lf_ip_hash();
             $limit = max(1, (int)($config['daily_request_limit'] ?? 3));
-            $rate = $db->prepare('SELECT COUNT(*) FROM lead_requests WHERE ip_hash=? AND created_at >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 DAY)');
+            $rate = $db->prepare('SELECT COUNT(*) FROM lead_request_attempts WHERE ip_hash=? AND attempted_at >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 DAY)');
             $rate->execute([$ipHash]);
             if ((int)$rate->fetchColumn() >= $limit) throw new RuntimeException('You have reached the daily request limit from this connection. Please contact our team for help.');
+            $db->prepare('INSERT INTO lead_request_attempts (ip_hash) VALUES (?)')->execute([$ipHash]);
 
             $analysis = (new SiteAnalyzer())->analyze($values['website']);
             $maxResults = min(10, max(1, (int)($config['public_result_limit'] ?? 10)));
@@ -121,7 +122,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:#81
 <?php if (!$results): ?><div class="result-card"><h3>No matching records in the library yet</h3><p class="meta">Your homepage was analysed, but the internal prospect database has no suitable records for these criteria yet. Unimark must add researched company records before the finder can return real prospects. We do not invent companies or contact details.</p></div>
 <?php else: foreach ($results as $row): ?><article class="result-card">
 <div class="result-head"><div><h3><?=lf_e($row['company_name'])?></h3><div class="meta"><?=lf_e($row['industry'])?><?=!empty($row['region'])?' · '.lf_e($row['region']):''?> · <?=lf_e($row['country_code'])?></div></div><span class="score"><?= (int)$row['match_score'] ?>% fit</span></div>
-<?php if (!empty($row['description'])): ?><p class="meta"><?=lf_e(mb_substr((string)$row['description'],0,240))?></p><?php endif; ?>
+<?php if (!empty($row['description'])): ?><p class="meta"><?=lf_e(function_exists('mb_substr') ? mb_substr((string)$row['description'],0,240) : substr((string)$row['description'],0,240))?></p><?php endif; ?>
 <div class="why"><?=lf_e($row['match_reason'])?></div><div class="contacts">
 <a href="<?=lf_e($row['website_url'])?>" target="_blank" rel="noopener noreferrer">Website ↗</a>
 <?php if (!empty($row['business_email'])): ?><a href="mailto:<?=lf_e($row['business_email'])?>"><?=lf_e($row['business_email'])?></a><?php endif; ?>
