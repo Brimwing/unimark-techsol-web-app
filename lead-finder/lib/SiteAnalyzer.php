@@ -36,10 +36,8 @@ final class SiteAnalyzer {
             }
         }
 
-        $path = (string)($parts['path'] ?? '/');
-        if ($path === '') $path = '/';
-        $query = isset($parts['query']) ? '?' . $parts['query'] : '';
-        $safeUrl = 'https://' . $host . $path . $query;
+        // Analyse only the public root homepage; never persist query strings or fragments that could contain tokens.
+        $safeUrl = 'https://' . $host . '/';
 
         $body = '';
         $contentType = '';
