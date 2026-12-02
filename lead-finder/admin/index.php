@@ -14,12 +14,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
         if ($tries >= 6) $errors[] = 'Too many login attempts in this session. Try again later.';
         else {
             $_SESSION['lf_login_tries'] = $tries + 1;
+            $loginIpHash = lf_ip_hash();
+            $loginCount = $db->prepare('SELECT COUNT(*) FROM admin_login_attempts WHERE ip_hash=? AND attempted_at >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 15 MINUTE)');
+            $loginCount->execute([$loginIpHash]);
+            if ((int)$loginCount->fetchColumn() >= 6) {
+                $errors[] = 'Too many sign-in attempts from this connection. Please wait 15 minutes.';
+            }
+            $db->prepare('INSERT INTO admin_login_attempts (ip_hash) VALUES (?)')->execute([$loginIpHash]);
             $email = strtolower(trim((string)($_POST['email'] ?? '')));
             $password = (string)($_POST['password'] ?? '');
             $stmt = $db->prepare('SELECT id,email,password_hash FROM admin_users WHERE email=? AND is_active=1 LIMIT 1');
             $stmt->execute([$email]);
             $row = $stmt->fetch();
-            if ($row && password_verify($password, (string)$row['password_hash'])) {
+            if (!$errors && $row && password_verify($password, (string)$row['password_hash'])) {
                 session_regenerate_id(true);
                 $_SESSION['lf_admin_id'] = (int)$row['id'];
                 $_SESSION['lf_login_tries'] = 0;
@@ -28,14 +35,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
                 header('Location: ' . lf_base_path('admin/')); exit;
             }
             lf_audit('admin.login_failed', null, 'admin', null, 'Failed admin sign-in attempt');
-            $errors[] = 'Email or password was not recognised.';
+            if (!$errors) $errors[] = 'Email or password was not recognised.';
         }
     }
 }
-if (!empty($_GET['logout'])) {
-    if (!empty($_SESSION['lf_admin_id'])) lf_audit('admin.logout', (int)$_SESSION['lf_admin_id'], 'admin', (int)$_SESSION['lf_admin_id'], 'Admin signed out');
-    unset($_SESSION['lf_admin_id']); session_regenerate_id(true);
-    header('Location: ' . lf_base_path('admin/')); exit;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'logout') {
+    if (!lf_verify_csrf($_POST['csrf_token'] ?? null)) $errors[] = 'Your sign-out session expired. Refresh and try again.';
+    else {
+        if (!empty($_SESSION['lf_admin_id'])) lf_audit('admin.logout', (int)$_SESSION['lf_admin_id'], 'admin', (int)$_SESSION['lf_admin_id'], 'Admin signed out');
+        unset($_SESSION['lf_admin_id']); session_regenerate_id(true);
+        header('Location: ' . lf_base_path('admin/')); exit;
+    }
 }
 if (!empty($_SESSION['lf_admin_id'])) $admin = lf_require_admin();
 
@@ -85,7 +95,11 @@ if ($admin && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') 
                     }
                     $db->commit();lf_audit('prospects.csv_import',(int)$admin['id'],'prospect_companies',null,"Created {$created}; updated {$updated}; skipped {$skipped}");
                     $success="Import complete: {$created} added, {$updated} updated, {$skipped} skipped.";
-                } catch(Throwable $e) {$db->rollBack();throw $e;}
+                } catch(Throwable $e) {
+                    if ($db->inTransaction()) $db->rollBack();
+                    error_log('Lead Finder import failed: '.$e->getMessage());
+                    $errors[] = $e instanceof RuntimeException ? $e->getMessage() : 'Import failed. Check the CSV format and database permissions, then try again.';
+                }
             }
             fclose($handle);
         }
@@ -101,7 +115,7 @@ $csrf=lf_csrf_token();
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Lead Finder Admin | Unimark Techsol</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#17263b;font:14px/1.55 Arial,sans-serif}.wrap{width:min(100% - 32px,1100px);margin:auto}.head{background:#07152b;color:white;padding:19px 0}.head .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.head a{color:#bfe9f5;text-decoration:none}.card{background:#fff;border:1px solid #e2ebf2;border-radius:13px;padding:22px;margin:22px 0;box-shadow:0 8px 25px rgba(10,35,60,.04)}h1{font-size:24px;margin:0}h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:700;font-size:12px;margin:10px 0 5px}input[type=email],input[type=password],input[type=file]{width:100%;padding:11px;border:1px solid #dbe6ee;border-radius:8px}button{padding:12px 17px;border:0;border-radius:8px;background:#078fbe;color:white;font-weight:700;cursor:pointer;margin-top:12px}.muted{color:#718398;font-size:12px}.alert{padding:12px;border-radius:8px;margin:15px 0;font-size:12px}.bad{background:#fff0ef;color:#9b302b}.good{background:#e9f8f0;color:#176c46}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#f1f8fc;border:1px solid #dfedf5;padding:13px 17px;border-radius:10px;min-width:150px}.stat b{display:block;font-size:23px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:750px;font-size:12px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e7eef4;vertical-align:top}th{background:#f4f8fb}a{color:#087fae}
-</style></head><body><header class="head"><div class="wrap"><h1>Unimark Lead Finder · Admin</h1><?php if($admin): ?><a href="?logout=1">Sign out</a><?php endif; ?></div></header>
+</style></head><body><header class="head"><div class="wrap"><h1>Unimark Lead Finder · Admin</h1><?php if($admin): ?><form method="post" style="margin:0"><input type="hidden" name="csrf_token" value="<?=lf_e($csrf)?>"><input type="hidden" name="action" value="logout"><button type="submit" style="margin:0">Sign out</button></form><?php endif; ?></div></header>
 <main class="wrap"><?php foreach($errors as $error): ?><div class="alert bad"><?=lf_e($error)?></div><?php endforeach; ?><?php if($success): ?><div class="alert good"><?=lf_e($success)?></div><?php endif; ?>
 <?php if(!$admin): ?><section class="card" style="max-width:430px;margin:50px auto"><h2>Admin sign in</h2><p class="muted">Only authorised Unimark data administrators can access the prospect library.</p>
 <form method="post"><input type="hidden" name="csrf_token" value="<?=lf_e($csrf)?>"><input type="hidden" name="action" value="login"><label for="email">Admin email</label><input id="email" name="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required><button type="submit">Sign in securely</button></form></section>
