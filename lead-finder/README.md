@@ -46,7 +46,7 @@ This is a PHP application. **GitHub Pages cannot execute it.** Install the folde
    ~~~
    If the host has no SSH/CLI, create the account manually with PHP password_hash() and an INSERT into admin_users. Do not create a public admin-registration page.
 9. Open https://your-domain.example/lead-finder/ and sign in at /lead-finder/admin/.
-10. Prepare company records in the Excel template, save/export as CSV UTF-8, and import the CSV in the admin panel.
+10. Prepare company records in the separately supplied Excel workbook template, save/export the Company Leads sheet as CSV UTF-8, and import the CSV in the admin panel. The PHP importer intentionally accepts CSV only; it has no XLSX parser dependency.
 11. Schedule the CLI retention job daily:
    ~~~bash
    php /absolute/path/to/lead-finder/bin/purge-expired.php
@@ -54,7 +54,7 @@ This is a PHP application. **GitHub Pages cannot execute it.** Install the folde
 
 ## Prospect Excel / CSV import format
 
-The importer accepts UTF-8 CSV with these exact columns in this exact order:
+The importer accepts UTF-8 CSV with these exact columns in this exact order. The attached workbook contains dropdowns and an instructions sheet, but it must be exported to CSV UTF-8 before upload:
 
 | Column | Required | Meaning |
 |---|---:|---|
