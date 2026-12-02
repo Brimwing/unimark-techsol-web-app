@@ -1,0 +1,2 @@
+company_name,website_url,country_code,region,industry,employee_range,description,keywords,business_email,business_phone,linkedin_url,source_url,source_type,researched_on,verification_status,data_basis,contact_scope,do_not_contact,is_active
+Example Company - DELETE THIS ROW,https://example.com,IN,Maharashtra,SaaS & Software,11-50,Example description only - replace with a real company researched by your team,CRM;workflow;automation,,,,https://example.com,company_website,2026-12-02,unverified,public_business_source,none,0,0
