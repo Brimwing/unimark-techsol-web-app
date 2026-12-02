@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS lead_requests (
   phone_enc MEDIUMBLOB NOT NULL,
   submitted_website VARCHAR(500) NOT NULL,
   website_domain VARCHAR(190) NOT NULL,
-  target_country CHAR(2) NOT NULL,
+  target_country VARCHAR(3) NOT NULL,
   target_industry VARCHAR(120) NOT NULL,
   ideal_customer_profile VARCHAR(500) NULL,
   detected_business_type VARCHAR(120) NULL,
