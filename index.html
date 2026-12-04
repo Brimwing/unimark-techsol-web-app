@@ -6,28 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>
-/* One-time site storage reset for this release. Bump SITE_REFRESH_VERSION on future releases. */
-(async()=>{
- const SITE_REFRESH_VERSION='2026-12-04-02';
- const params=new URLSearchParams(location.search);
- if(params.get('site_refresh')===SITE_REFRESH_VERSION){
-  params.delete('site_refresh');
-  const cleanUrl=location.pathname+(params.toString()?'?'+params.toString():'')+location.hash;
-  history.replaceState(null,'',cleanUrl);
-  return;
- }
- try{localStorage.clear();}catch(e){}
- try{sessionStorage.clear();}catch(e){}
- const jobs=[];
- try{if('caches' in window)jobs.push(caches.keys().then(keys=>Promise.all(keys.map(key=>caches.delete(key)))));}catch(e){}
- try{if('serviceWorker' in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(regs=>Promise.all(regs.map(reg=>reg.unregister()))));}catch(e){}
- try{if(indexedDB.databases)jobs.push(indexedDB.databases().then(dbs=>Promise.all(dbs.filter(db=>db.name).map(db=>new Promise(resolve=>{const req=indexedDB.deleteDatabase(db.name);req.onsuccess=req.onerror=req.onblocked=()=>resolve();})))));}catch(e){}
- await Promise.allSettled(jobs);
- params.set('site_refresh',SITE_REFRESH_VERSION);
- location.replace(location.pathname+'?'+params.toString()+location.hash);
-})();
-</script>
+
 <meta name="theme-color" content="#07152b">
 <meta name="description" content="Unimark Techsol helps IT and SaaS businesses find relevant companies, decision-makers and verified business contact details through focused B2B lead research.">
 <meta name="robots" content="index,follow">
