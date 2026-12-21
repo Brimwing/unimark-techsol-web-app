@@ -114,7 +114,7 @@ $salesEmail = 'sales@unimarktechsol.com';
 $notifyEmail = 'santosh.waghmare@unimarktechsol.com';
 $fromName = 'Unimark Techsol';
 $clean = static function(string $value): string {
-    return trim(str_replace(["\\r","\\n"], ' ', $value));
+    return trim(str_replace(["\r","\n"], ' ', $value));
 };
 $subjectCustomer = 'We received your enquiry - Unimark Techsol';
 $customerBody = "Hello {$name},\n\nThank you for contacting Unimark Techsol. We have received your enquiry and our team will review it and get back to you.\n\nYour enquiry reference: #{$leadId}\nService: {$service}\nCompany: {$company}\n\nRegards,\nUnimark Techsol\n{$salesEmail}";
