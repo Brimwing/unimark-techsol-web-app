@@ -1,15 +1,12 @@
-name: Deploy Unimark backend to cPanel
+name: Deploy Unimark website and backend to cPanel
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'backend/**'
-      - '.github/workflows/deploy-ftp.yml'
   workflow_dispatch:
 
 concurrency:
-  group: unimark-backend-deploy
+  group: unimark-site-deploy
   cancel-in-progress: true
 
 jobs:
@@ -19,7 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy backend using explicit FTPS
+      - name: Deploy website and backend using explicit FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -27,7 +24,11 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
-          local-dir: ./backend/
+          local-dir: ./
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.github/**
+            **/README.md
           dangerous-clean-slate: false
           log-level: verbose
