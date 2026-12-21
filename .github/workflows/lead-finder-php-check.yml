@@ -1,0 +1,37 @@
+name: Lead Finder PHP checks
+
+on:
+  push:
+    branches:
+      - feat/internal-lead-finder
+    paths:
+      - "lead-finder/**"
+      - ".github/workflows/lead-finder-php-check.yml"
+  pull_request:
+    paths:
+      - "lead-finder/**"
+      - ".github/workflows/lead-finder-php-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+
+      - name: Install PHP CLI and required extensions
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-cli php-curl php-mysql php-xml
+
+      - name: Lint all PHP files
+        run: |
+          set -e
+          find lead-finder -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Confirm required extensions are available
+        run: |
+          php -r '$required = ["pdo_mysql", "curl", "dom", "sodium"]; foreach ($required as $ext) { if (!extension_loaded($ext)) { fwrite(STDERR, "Missing PHP extension: {$ext}\n"); exit(1); } } echo "Required PHP extensions are available.\n";'
