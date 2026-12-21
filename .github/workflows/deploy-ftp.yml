@@ -25,7 +25,7 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./
-          server-dir: ../
+          server-dir: ../../
           state-name: .ftp-deploy-sync-state-domain-root.json
           exclude: |
             **/.git*
