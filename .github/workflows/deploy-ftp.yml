@@ -25,7 +25,7 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./
-          server-dir: ./unimarktechsol.com/
+          server-dir: ../
           exclude: |
             **/.git*
             **/.github/**
