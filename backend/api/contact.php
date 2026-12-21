@@ -123,7 +123,7 @@ $internalBody = "A new enquiry has been submitted on unimarktechsol.com.\n\nLead
 $headers = "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 $headers .= "From: {$fromName} <{$salesEmail}>\r\n";
-$headers .= "Reply-To: ".$clean($name)." <".$clean($email).">\\r\\n";
+$headers .= "Reply-To: ".$clean($name)." <".$clean($email).">\r\n";
 $customerSent = @mail($email, $subjectCustomer, $customerBody, $headers);
 $internalSent = @mail($notifyEmail, $subjectInternal, $internalBody, $headers);
 if (!$customerSent || !$internalSent) {
