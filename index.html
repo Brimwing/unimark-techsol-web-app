@@ -1145,7 +1145,7 @@ body{font-size:16px;line-height:1.72}
   <div class="contact-card reveal">
    <div class="contact-card-head"><h3>Send us a message</h3><p>Complete the brief and we’ll get back to you.</p></div>
    <form id="leadContactForm">
-    <div class="form-grid">
+    <div class="form-grid">\n     <label class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px"><input name="website_check" tabindex="-1" autocomplete="off"></label>
      <label>First name <em>*</em><input name="firstName" autocomplete="given-name" placeholder="e.g. Alex" required></label>
      <label>Last name <em>*</em><input name="lastName" autocomplete="family-name" placeholder="e.g. Morgan" required></label>
      <label>Business email <em>*</em><input name="email" type="email" autocomplete="email" placeholder="alex@company.com" required></label>
@@ -1160,8 +1160,8 @@ body{font-size:16px;line-height:1.72}
     <div class="consent-copy">We’ll use your details to respond to this enquiry and discuss the services you request. Please review our <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.</div>
     <label class="consent-row"><input type="checkbox" name="privacyConsent" required><span>I agree that Unimark Techsol may store and process my information to respond to this enquiry. <em>*</em></span></label>
     <label class="consent-row"><input type="checkbox" name="marketingConsent"><span>I’d also like to receive occasional updates about services and insights. I can unsubscribe at any time.</span></label>
-    <button class="btn btn-primary form-submit" type="submit">Prepare enquiry <i class="fa-solid fa-arrow-right"></i></button>
-    <p class="form-disclaimer">Online form delivery will be connected when the website backend is configured. For now, submitting opens your email app with your enquiry details ready to send.</p>
+    <button class="btn btn-primary form-submit" type="submit">Submit enquiry <i class="fa-solid fa-arrow-right"></i></button>
+    <p class="form-disclaimer">Your enquiry is securely submitted to our team. We will email you a confirmation.</p>
     <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
    </form>
   </div>
@@ -1330,28 +1330,46 @@ toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');tog
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='<i class="fa-solid fa-bars"></i>';}));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
 
-// Front-end enquiry fallback: no server-side form endpoint is configured yet.
+// Send enquiries to the PHP backend; the backend stores the lead and sends both emails.
 const enquiryForm=document.getElementById('leadContactForm');
-if(enquiryForm){enquiryForm.addEventListener('submit',event=>{
- event.preventDefault();
- if(!enquiryForm.reportValidity())return;
- const data=new FormData(enquiryForm);
- const subject=encodeURIComponent('Website enquiry - '+data.get('company'));
- const lines=[
- 'Name: '+data.get('firstName')+' '+data.get('lastName'),
- 'Business email: '+data.get('email'),
- 'Phone: '+data.get('phone'),
- 'Company: '+data.get('company'),
- 'Job title: '+data.get('jobTitle'),
- 'Website: '+(data.get('website')||'Not provided'),
- 'Location: '+data.get('location'),
- 'Interested in: '+data.get('service'),
- 'Marketing updates: '+(data.get('marketingConsent')?'Yes':'No'),
- '', 'Message:', data.get('message')
- ].join('\\n');
- const status=document.getElementById('formStatus');
- status.textContent='Your email app is opening with the enquiry details. Please send the prepared email to complete your enquiry.';
- window.location.href='mailto:sales@unimarktechsol.com?subject='+subject+'&body='+encodeURIComponent(lines);
-});}
+if(enquiryForm){
+ enquiryForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!enquiryForm.reportValidity())return;
+  const button=enquiryForm.querySelector('button[type="submit"]');
+  const status=document.getElementById('formStatus');
+  const data=new FormData(enquiryForm);
+  const payload={
+   name:(data.get('firstName')+' '+data.get('lastName')).trim(),
+   email:data.get('email'),phone:data.get('phone'),company:data.get('company'),
+   jobTitle:data.get('jobTitle'),website:data.get('website'),location:data.get('location'),
+   service:data.get('service'),message:data.get('message'),
+   privacyConsent:data.get('privacyConsent')==='on',
+   marketingConsent:data.get('marketingConsent')==='on',
+   website_check:data.get('website_check')||''
+  };
+  button.disabled=true;
+  button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+  status.textContent='Submitting your enquiry securely...';
+  status.classList.remove('error','success');
+  try{
+   const response=await fetch('/backend/api/contact.php',{
+    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+   });
+   const result=await response.json().catch(()=>({ok:false,error:'The server returned an invalid response.'}));
+   if(!response.ok||!result.ok)throw new Error(result.error||'We could not submit your enquiry. Please try again.');
+   enquiryForm.reset();
+   status.textContent='Thank you. Your enquiry has been received. A confirmation email will be sent to you shortly.';
+   status.classList.add('success');
+  }catch(error){
+   status.textContent=error.message+' You can also email sales@unimarktechsol.com directly.';
+   status.classList.add('error');
+  }finally{
+   button.disabled=false;
+   button.innerHTML='Submit enquiry <i class="fa-solid fa-arrow-right"></i>';
+  }
+ });
+}
 </script>
 </body></html>
